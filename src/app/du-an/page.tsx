@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { ArtBackground } from "@/components/art-background";
 import { DisplayTitle, Stamp, Tape, tre } from "@/components/sketch";
+import { TearLink } from "@/components/tear-transition";
 import { baiTap } from "@/data/bai-tap";
 import { cn } from "@/lib/utils";
 
@@ -22,8 +22,10 @@ export default function DuAnPage() {
       <ul className="mt-14 grid gap-12 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-16">
         {baiTap.map((bai, i) => (
           <li key={bai.slug} className="anim-reveal" style={tre(250 + i * 80)}>
-            <Link
+            <TearLink
               href={`/du-an/${bai.slug}`}
+              soChuong={String(bai.chuong)}
+              mau={i % 2 === 0 ? "cobalt" : "vermilion"}
               className={cn(
                 "group relative flex h-full flex-col border-2 border-ink bg-paper-light p-6 pt-8 shadow-hard-lg",
                 "transition-[rotate,translate,box-shadow] duration-300 ease-out",
@@ -54,7 +56,7 @@ export default function DuAnPage() {
                 Xem chi tiết
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
               </span>
-            </Link>
+            </TearLink>
           </li>
         ))}
       </ul>

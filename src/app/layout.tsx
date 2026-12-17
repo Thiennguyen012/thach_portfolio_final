@@ -6,8 +6,10 @@ import {
   Patrick_Hand,
   Playfair_Display,
 } from "next/font/google";
+import { PageTransition } from "@/components/page-transition";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { TearOverlay } from "@/components/tear-transition";
 import "./globals.css";
 
 // Chữ thường, đoạn văn dài
@@ -68,9 +70,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="relative flex min-h-full flex-col overflow-x-clip">
         <SiteHeader />
         <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-10 sm:px-6 sm:py-16">
-          {children}
+          <PageTransition>{children}</PageTransition>
         </main>
         <SiteFooter />
+        {/* lớp phủ "xé giấy" khi mở bài tập từ /du-an */}
+        <TearOverlay />
       </body>
     </html>
   );

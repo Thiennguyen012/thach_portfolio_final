@@ -53,10 +53,11 @@ export default function GioiThieuPage() {
           Giới thiệu
         </Stamp>
 
-        {/* Ảnh đại diện. Điện thoại: nằm trong dòng chảy, không nghiêng.
-            Từ sm: khung polaroid nghiêng, đặt bên phải, không che chữ tên */}
+        {/* Điện thoại: ảnh nhỏ bên trái, tên bên phải trên cùng một hàng, không nghiêng.
+            Từ sm: khung polaroid nghiêng, đặt tuyệt đối bên phải, không che chữ tên */}
+        <div className="mt-8 flex items-end gap-3 sm:mt-0 sm:block">
         <div
-          className="anim-drop mt-8 w-52 sm:absolute sm:top-14 sm:right-0 sm:z-20 sm:mt-0 sm:w-[27cqi] sm:rotate-[4deg]"
+          className="anim-drop w-[32%] shrink-0 sm:absolute sm:top-14 sm:right-0 sm:z-20 sm:w-[27cqi] sm:rotate-[4deg]"
           style={tre(480)}
         >
           <Polaroid>
@@ -69,38 +70,43 @@ export default function GioiThieuPage() {
           </Polaroid>
         </div>
 
-        <h1 className="mt-6">
+        <h1 className="min-w-0 flex-1 sm:mt-6">
           <span className="flex items-end gap-1">
             <span
-              className="anim-rise inline-block font-hand text-2xl text-vermilion-text sm:-rotate-3 sm:text-3xl"
+              className="anim-rise inline-block font-hand text-lg whitespace-nowrap text-vermilion-text sm:-rotate-3 sm:text-3xl"
               style={tre(120)}
             >
               Xin chào, tôi là
             </span>
-            <HandArrow className="h-10 w-14 translate-y-3 sm:h-14 sm:w-20" delay={700} />
+            <HandArrow className="h-8 w-9 translate-y-2 sm:h-14 sm:w-20 sm:translate-y-3" delay={700} />
           </span>
 
-          <span className="relative z-10 mt-1 block pt-[0.22em] font-display text-[clamp(2.75rem,15.5cqi,9rem)] leading-[0.98] tracking-tight uppercase sm:pt-[0.14em]">
+          <span className="relative z-10 mt-1 block pt-[0.22em] font-display text-[clamp(1.75rem,12cqi,9rem)] leading-[0.98] tracking-tight uppercase sm:pt-[0.14em] sm:text-[clamp(2.75rem,15.5cqi,9rem)]">
             <span className="anim-rise block" style={tre(220)}>
               Nguyễn
             </span>{" "}
-            <span className="anim-rise relative inline-block" style={tre(340)}>
+            <span className="anim-rise relative inline-block whitespace-nowrap" style={tre(340)}>
               Sơn Thạch
               {/* Gạch chân hạ xuống dưới dấu nặng của "Ạ" */}
               <HandUnderline className="top-[calc(100%+0.2em)]" delay={950} />
             </span>
           </span>
         </h1>
+        </div>
 
         <p
-          className="anim-rise relative mt-16 max-w-xl font-serif text-xl leading-relaxed italic sm:mt-20 sm:text-2xl"
+          className="anim-rise relative mt-12 max-w-xl font-serif text-xl leading-relaxed italic sm:mt-20 sm:text-2xl"
           style={tre(620)}
         >
           Sinh viên ngành{" "}
-          <Circled className="mx-1 font-semibold not-italic" delay={1300}>
-            Thiết kế đồ họa
-          </Circled>
-          . Tôi thích vẽ, ngủ và xem phim.
+          {/* giữ dấu chấm dính với cụm được khoanh, không rơi xuống đầu dòng */}
+          <span className="whitespace-nowrap">
+            <Circled className="mx-1 font-semibold not-italic" delay={1300}>
+              Thiết kế đồ họa
+            </Circled>
+            .
+          </span>{" "}
+          Tôi thích vẽ, ngủ và xem phim.
         </p>
 
         <div className="anim-rise mt-8 flex flex-col gap-4 sm:flex-row" style={tre(760)}>

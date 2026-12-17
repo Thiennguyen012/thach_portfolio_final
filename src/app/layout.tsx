@@ -6,6 +6,7 @@ import {
   Patrick_Hand,
   Playfair_Display,
 } from "next/font/google";
+import { BackToTop } from "@/components/back-to-top";
 import { PageTransition } from "@/components/page-transition";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <PageTransition>{children}</PageTransition>
         </main>
         <SiteFooter />
+        <BackToTop />
         {/* lớp phủ "xé giấy" khi mở bài tập từ /du-an */}
         <TearOverlay />
       </body>

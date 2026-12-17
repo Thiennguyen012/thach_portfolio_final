@@ -1,69 +1,205 @@
-import Image from "next/image";
+import type { CSSProperties } from "react";
+import Link from "next/link";
+import { ArrowRight, Clapperboard, Moon, Pencil } from "lucide-react";
 
-export default function Home() {
+import { ArtBackground } from "@/components/art-background";
+import { DriveFile } from "@/components/drive-file";
+import {
+  Circled,
+  FilmStrip,
+  HandArrow,
+  HandUnderline,
+  InkButton,
+  NotebookPage,
+  Polaroid,
+  Stamp,
+  tre,
+} from "@/components/sketch";
+import { cn } from "@/lib/utils";
+
+const AVATAR_ID = "1qm5Mj5SuZn6i3kbpMOEjHdIRZcAgCAAR";
+
+const thongTin = [
+  { nhan: "Họ và tên", giaTri: "Nguyễn Sơn Thạch" },
+  { nhan: "Ngành học", giaTri: "Thiết kế đồ họa" },
+];
+
+const soThich = [
+  { ten: "Vẽ", icon: Pencil, mau: "bg-cobalt text-white", r: "-6deg" },
+  { ten: "Ngủ", icon: Moon, mau: "bg-sun text-ink", r: "4deg" },
+  { ten: "Xem phim", icon: Clapperboard, mau: "bg-brick text-white", r: "-3deg" },
+];
+
+// Nội dung gợi ý, cần bạn đọc lại cho đúng ý mình
+const mucTieuHocTap = [
+  "Dùng thành thạo các công cụ số và AI trong quá trình thiết kế: tìm ý tưởng, tham khảo tài liệu, phác thảo nhanh và chỉnh sửa sản phẩm.",
+  "Biết đặt câu hỏi rõ ràng cho AI và luôn tự kiểm tra lại kết quả, để AI hỗ trợ chứ không làm thay phần sáng tạo của mình.",
+  "Sắp xếp tài liệu, tệp thiết kế gọn gàng và làm việc nhóm hiệu quả trên các công cụ trực tuyến.",
+  "Về lâu dài, trở thành người làm thiết kế đồ họa biết ứng dụng công nghệ số một cách có trách nhiệm, tôn trọng bản quyền và tác giả.",
+];
+
+const mucTieuPortfolio = [
+  "Thể hiện những kỹ năng số đã học được qua môn học.",
+  "Lưu trữ các sản phẩm ở một nơi để dễ xem lại và chia sẻ với người khác.",
+];
+
+export default function GioiThieuPage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+    <div>
+      <ArtBackground variant="home" />
+      {/* ===== Poster ===== */}
+      <section className="@container relative">
+        <Stamp className="anim-rise" style={tre(0)}>
+          Giới thiệu
+        </Stamp>
+
+        {/* Ảnh đại diện. Điện thoại: nằm trong dòng chảy, không nghiêng.
+            Từ sm: khung polaroid nghiêng, đặt bên phải, không che chữ tên */}
+        <div
+          className="anim-drop mt-8 w-52 sm:absolute sm:top-14 sm:right-0 sm:z-20 sm:mt-0 sm:w-[27cqi] sm:rotate-[4deg]"
+          style={tre(480)}
+        >
+          <Polaroid>
+            <DriveFile
+              id={AVATAR_ID}
+              type="image"
+              title="Ảnh đại diện Nguyễn Sơn Thạch"
+              caption={false}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </Polaroid>
         </div>
-      </main>
+
+        <h1 className="mt-6">
+          <span className="flex items-end gap-1">
+            <span
+              className="anim-rise inline-block font-hand text-2xl text-vermilion-text sm:-rotate-3 sm:text-3xl"
+              style={tre(120)}
+            >
+              Xin chào, tôi là
+            </span>
+            <HandArrow className="h-10 w-14 translate-y-3 sm:h-14 sm:w-20" delay={700} />
+          </span>
+
+          <span className="relative z-10 mt-1 block pt-[0.22em] font-display text-[clamp(2.75rem,15.5cqi,9rem)] leading-[0.98] tracking-tight uppercase sm:pt-[0.14em]">
+            <span className="anim-rise block" style={tre(220)}>
+              Nguyễn
+            </span>{" "}
+            <span className="anim-rise relative inline-block" style={tre(340)}>
+              Sơn Thạch
+              {/* Gạch chân hạ xuống dưới dấu nặng của "Ạ" */}
+              <HandUnderline className="top-[calc(100%+0.2em)]" delay={950} />
+            </span>
+          </span>
+        </h1>
+
+        <p
+          className="anim-rise relative mt-16 max-w-xl font-serif text-xl leading-relaxed italic sm:mt-20 sm:text-2xl"
+          style={tre(620)}
+        >
+          Sinh viên ngành{" "}
+          <Circled className="mx-1 font-semibold not-italic" delay={1300}>
+            Thiết kế đồ họa
+          </Circled>
+          . Tôi thích vẽ, ngủ và xem phim.
+        </p>
+
+        <div className="anim-rise mt-8 flex flex-col gap-4 sm:flex-row" style={tre(760)}>
+          <InkButton asChild>
+            <Link href="/du-an">
+              Xem dự án
+              <ArrowRight />
+            </Link>
+          </InkButton>
+          <InkButton asChild tone="paper">
+            <Link href="/tong-ket">Xem tổng kết</Link>
+          </InkButton>
+        </div>
+      </section>
+
+      {/* ===== Dải phim ngăn cách ===== */}
+      <FilmStrip className="anim-rise my-20 sm:my-24" style={tre(900)} />
+
+      {/* ===== Các trang sổ ===== */}
+      <div className="grid gap-14 sm:gap-24 md:grid-cols-12 md:gap-x-10">
+        <NotebookPage
+          so="01"
+          tieuDe="Thông tin cá nhân"
+          mauSo="cobalt"
+          nghieng="left"
+          className="anim-reveal md:col-span-7"
+        >
+          <dl className="space-y-5">
+            {thongTin.map((muc) => (
+              <div key={muc.nhan}>
+                <dt className="font-hand text-lg text-cobalt">{muc.nhan}</dt>
+                <dd className="text-lg font-semibold">{muc.giaTri}</dd>
+              </div>
+            ))}
+            <div>
+              <dt className="font-hand text-lg text-cobalt">Sở thích</dt>
+              <dd className="mt-3">
+                <ul className="flex flex-wrap gap-3">
+                  {soThich.map(({ ten, icon: Icon, mau, r }) => (
+                    <li
+                      key={ten}
+                      className={cn(
+                        "sk-sticker inline-flex cursor-default items-center gap-2 rounded-full border-[3px] border-white px-4 py-1.5 font-hand text-lg shadow-[0_2px_0_rgb(0_0_0/0.12),0_8px_14px_-8px_rgb(0_0_0/0.5)]",
+                        mau,
+                      )}
+                      style={{ "--r": r } as CSSProperties}
+                    >
+                      <Icon className="size-4" aria-hidden />
+                      {ten}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          </dl>
+        </NotebookPage>
+
+        <NotebookPage
+          so="02"
+          tieuDe="Mục tiêu của Portfolio"
+          paper="grid"
+          mauSo="vermilion"
+          nghieng="right"
+          viTriSo="right"
+          tape
+          className="anim-reveal mt-4 sm:mt-0 md:col-span-5 md:mt-24"
+        >
+          <ul className="space-y-4">
+            {mucTieuPortfolio.map((muc) => (
+              <li key={muc} className="flex gap-3 leading-relaxed">
+                <span aria-hidden className="font-hand text-xl leading-none text-vermilion-text">
+                  ✳
+                </span>
+                <span>{muc}</span>
+              </li>
+            ))}
+          </ul>
+        </NotebookPage>
+
+        <NotebookPage
+          so="03"
+          tieuDe="Mục tiêu học tập và định hướng"
+          mauSo="outline"
+          nghieng="slight"
+          viTriSo="right"
+          className="anim-reveal md:col-span-11 md:col-start-2"
+        >
+          <ul className="space-y-4">
+            {mucTieuHocTap.map((muc) => (
+              <li key={muc} className="flex gap-3 leading-8">
+                <span aria-hidden className="mt-0.5 font-semibold text-vermilion-text">
+                  →
+                </span>
+                <span>{muc}</span>
+              </li>
+            ))}
+          </ul>
+        </NotebookPage>
+      </div>
     </div>
   );
 }

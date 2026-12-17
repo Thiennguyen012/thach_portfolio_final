@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     template: "%s | Portfolio Nguyễn Sơn Thạch",
   },
   description:
-    "Portfolio của Nguyễn Sơn Thạch, sinh viên ngành Thiết kế đồ họa: 06 bài tập về kỹ năng số và sử dụng AI.",
+    "Portfolio của Nguyễn Sơn Thạch, sinh viên lớp K18C TKĐH, ngành Thiết kế Đồ họa: 06 bài tập về kỹ năng số và sử dụng AI.",
   // favicon.ico, icon.png, apple-icon.png trong src/app được Next tự gắn thẻ
   manifest: "/site.webmanifest",
 };

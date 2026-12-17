@@ -21,7 +21,9 @@ const AVATAR_ID = "1qm5Mj5SuZn6i3kbpMOEjHdIRZcAgCAAR";
 
 const thongTin = [
   { nhan: "Họ và tên", giaTri: "Nguyễn Sơn Thạch" },
-  { nhan: "Ngành học", giaTri: "Thiết kế đồ họa" },
+  { nhan: "Mã sinh viên", giaTri: "2654030137" },
+  { nhan: "Lớp", giaTri: "K18C TKĐH" },
+  { nhan: "Ngành học", giaTri: "Thiết kế Đồ họa" },
 ];
 
 const soThich = [
@@ -102,7 +104,7 @@ export default function GioiThieuPage() {
           {/* giữ dấu chấm dính với cụm được khoanh, không rơi xuống đầu dòng */}
           <span className="whitespace-nowrap">
             <Circled className="mx-1 font-semibold not-italic" delay={1300}>
-              Thiết kế đồ họa
+              Thiết kế Đồ họa
             </Circled>
             .
           </span>{" "}

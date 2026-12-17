@@ -10,7 +10,8 @@ export function SiteFooter() {
           <p className="font-display pt-[0.1em] text-4xl leading-tight tracking-wide uppercase sm:text-5xl">
             Nguyễn Sơn Thạch
           </p>
-          <p className="mt-2 font-serif text-lg italic">Thiết kế đồ họa</p>
+          <p className="mt-2 font-serif text-lg italic">Ngành Thiết kế Đồ họa</p>
+          <p className="mt-1 text-sm text-paper/75">Lớp K18C TKĐH · Mã sinh viên 2654030137</p>
         </div>
 
         <div className="sm:text-right">
